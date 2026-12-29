@@ -9,6 +9,9 @@
 namespace casino {
 
 class FakeGenerator : public IRandomGenerator {
+private:
+    std::vector<int> numbers_;
+    std::size_t index_ = 0;
 public:
     explicit FakeGenerator(std::vector<int> numbers) : numbers_(std::move(numbers)) {}
 
@@ -17,10 +20,6 @@ public:
         ++index_;
         return value;
     }
-
-private:
-    std::vector<int> numbers_;
-    std::size_t index_ = 0;
 };
 
 }

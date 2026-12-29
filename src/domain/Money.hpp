@@ -6,6 +6,8 @@
 namespace casino {
 
 class Money {
+private:
+    std::int64_t chips_ = 0;
 public:
     Money() = default;
     explicit Money(std::int64_t chips);
@@ -22,9 +24,6 @@ public:
     bool operator<=(Money other) const { return chips_ <= other.chips_; }
     bool operator>(Money other) const { return chips_ > other.chips_; }
     bool operator>=(Money other) const { return chips_ >= other.chips_; }
-
-private:
-    std::int64_t chips_ = 0;
 };
 
 std::ostream& operator<<(std::ostream& out, Money money);

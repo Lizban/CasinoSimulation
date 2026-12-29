@@ -5,6 +5,8 @@
 namespace casino {
 
 class Cashbox {
+private:
+    Money balance_;
 public:
     explicit Cashbox(Money balance);
 
@@ -13,9 +15,6 @@ public:
     bool canPay(Money amount) const;
     void receive(Money amount);
     void pay(Money amount);
-
-private:
-    Money balance_;
 };
 
 }

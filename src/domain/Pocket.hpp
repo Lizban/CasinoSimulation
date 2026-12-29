@@ -9,6 +9,8 @@ enum class Color { Green, Red, Black };
 std::string toString(Color color);
 
 class Pocket {
+private:
+    int number_;
 public:
     static const int kMinNumber = 0;
     static const int kMaxNumber = 36;
@@ -19,9 +21,6 @@ public:
     Color color() const;
 
     static bool isValidNumber(int number);
-
-private:
-    int number_;
 };
 
 }

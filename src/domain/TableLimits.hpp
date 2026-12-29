@@ -5,6 +5,9 @@
 namespace casino {
 
 class TableLimits {
+private:
+    Money min_;
+    Money max_;
 public:
     TableLimits(Money min, Money max);
 
@@ -12,10 +15,6 @@ public:
     Money max() const { return max_; }
 
     bool allows(Money amount) const;
-
-private:
-    Money min_;
-    Money max_;
 };
 
 }

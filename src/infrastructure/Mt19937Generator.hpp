@@ -8,13 +8,12 @@
 namespace casino {
 
 class Mt19937Generator : public IRandomGenerator {
+private:
+    std::mt19937 engine_;
 public:
     explicit Mt19937Generator(std::uint32_t seed);
 
     int nextInt(int min, int max) override;
-
-private:
-    std::mt19937 engine_;
 };
 
 }

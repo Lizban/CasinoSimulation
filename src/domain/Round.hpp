@@ -23,12 +23,11 @@ enum class BetCheck {
 std::string toString(BetCheck check);
 
 class BetRejected : public std::runtime_error {
+private:
+    BetCheck reason_;
 public:
     explicit BetRejected(BetCheck reason);
     BetCheck reason() const { return reason_; }
-
-private:
-    BetCheck reason_;
 };
 
 struct BetOutcome {
@@ -43,6 +42,12 @@ struct RoundResult {
 };
 
 class Round {
+private:
+    Player& player_;
+    Cashbox& cashbox_;
+    TableLimits limits_;
+    std::vector<Bet> bets_;
+    bool settled_ = false;
 public:
     Round(Player& player, Cashbox& cashbox, TableLimits limits);
 
@@ -54,13 +59,6 @@ public:
 
     const std::vector<Bet>& bets() const { return bets_; }
     bool isSettled() const { return settled_; }
-
-private:
-    Player& player_;
-    Cashbox& cashbox_;
-    TableLimits limits_;
-    std::vector<Bet> bets_;
-    bool settled_ = false;
 };
 
 }

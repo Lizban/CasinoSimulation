@@ -22,31 +22,29 @@ public:
 };
 
 class FlatStrategy : public IBettingStrategy {
+private:
+    Money amount_;
+    Color color_;
 public:
     FlatStrategy(Money amount, Color color);
 
     std::string name() const override { return "flat"; }
     Bet nextBet(Money balance, const TableLimits& limits) override;
     void onResult(const RoundResult& result) override;
-
-private:
-    Money amount_;
-    Color color_;
 };
 
 class MartingaleStrategy : public IBettingStrategy {
+private:
+    Money baseAmount_;
+    Money lastAmount_;
+    Money nextAmount_;
+    Color color_;
 public:
     MartingaleStrategy(Money baseAmount, Color color);
 
     std::string name() const override { return "martingale"; }
     Bet nextBet(Money balance, const TableLimits& limits) override;
     void onResult(const RoundResult& result) override;
-
-private:
-    Money baseAmount_;
-    Money lastAmount_;
-    Money nextAmount_;
-    Color color_;
 };
 
 std::unique_ptr<IBettingStrategy> makeStrategy(const std::string& name, Money baseAmount);

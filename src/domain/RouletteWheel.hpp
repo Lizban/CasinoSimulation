@@ -6,13 +6,12 @@
 namespace casino {
 
 class RouletteWheel {
+private:
+    IRandomGenerator& generator_;
 public:
     explicit RouletteWheel(IRandomGenerator& generator);
 
     Pocket spin();
-
-private:
-    IRandomGenerator& generator_;
 };
 
 }

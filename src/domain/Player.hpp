@@ -7,6 +7,9 @@
 namespace casino {
 
 class Player {
+private:
+    std::string name_;
+    Money balance_;
 public:
     Player(std::string name, Money balance);
 
@@ -16,10 +19,6 @@ public:
     bool canAfford(Money amount) const;
     void withdraw(Money amount);
     void deposit(Money amount);
-
-private:
-    std::string name_;
-    Money balance_;
 };
 
 }

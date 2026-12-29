@@ -15,6 +15,16 @@
 namespace casino {
 
 class RouletteService {
+private:
+    void writeToJournal(const RoundResult& result);
+
+    Player player_;
+    Cashbox cashbox_;
+    TableLimits limits_;
+    RouletteWheel wheel_;
+    std::optional<Round> round_;
+    int spinCount_ = 0;
+    std::vector<JournalEntry> journal_;
 public:
     RouletteService(Player player, Cashbox cashbox, TableLimits limits,
                     IRandomGenerator& generator);
@@ -35,17 +45,6 @@ public:
     GameOverReason gameOver() const;
 
     const std::vector<JournalEntry>& journal() const { return journal_; }
-
-private:
-    void writeToJournal(const RoundResult& result);
-
-    Player player_;
-    Cashbox cashbox_;
-    TableLimits limits_;
-    RouletteWheel wheel_;
-    std::optional<Round> round_;
-    int spinCount_ = 0;
-    std::vector<JournalEntry> journal_;
 };
 
 }

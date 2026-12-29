@@ -10,12 +10,6 @@
 namespace casino {
 
 class ConsoleUI {
-public:
-    ConsoleUI(RouletteService& service, IJournalRepository& repository, std::istream& in,
-              std::ostream& out);
-
-    void run();
-
 private:
     void printMenu();
     void printStatus();
@@ -32,6 +26,11 @@ private:
     IJournalRepository& repository_;
     std::istream& in_;
     std::ostream& out_;
+public:
+    ConsoleUI(RouletteService& service, IJournalRepository& repository, std::istream& in,
+              std::ostream& out);
+
+    void run();
 };
 
 void printBotReport(std::ostream& out, const std::string& strategyName, const BotReport& report);

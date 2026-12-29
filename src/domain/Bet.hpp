@@ -12,6 +12,13 @@ enum class BetType { Color, Number };
 std::string toString(BetType type);
 
 class Bet {
+private:
+    Bet(BetType type, Money amount, Color color, int number);
+
+    BetType type_;
+    Money amount_;
+    Color color_;
+    int number_;
 public:
     static Bet onColor(Color color, Money amount);
     static Bet onNumber(int number, Money amount);
@@ -28,14 +35,6 @@ public:
     Money winnings() const;
 
     std::string targetName() const;
-
-private:
-    Bet(BetType type, Money amount, Color color, int number);
-
-    BetType type_;
-    Money amount_;
-    Color color_;
-    int number_;
 };
 
 }
